@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Description : 
+Description : Ce code sert de structure de base pour un programme Python. Il permet d'organiser le code autour d'une fonction principale qui pourra être complétée par la suite.
 Auteurs : Leandro Mendes Graça 
  Mauro Sfregola
 Date : 2026-12-03
