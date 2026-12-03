@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Description : 
-Auteurs : Prénom Nom 
- Prénom Nom
-Date : AAAA-MM-JJ
+Auteurs : Leandro Mendes Graça 
+ Mauro Sfregola
+Date : 2026-12-03
 Version : 0.1.0
 """
 def main():
