@@ -11,9 +11,7 @@ def main():
 if __name__ == "__main__":
  main()
 
-# ---------------------------------------------
 # tic tac toe (Partie 4)
-# ---------------------------------------------
 # 1. Afficher le principe du jeu (2 joueurs)
 #
 # 2. Afficher la grille de jeu
