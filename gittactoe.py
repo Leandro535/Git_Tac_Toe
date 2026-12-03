@@ -32,3 +32,41 @@ if __name__ == "__main__":
 #         - Si non : changer de joueur, retourner au point 2
 #         - Si oui : afficher "Match nul", arrêter le programme
 
+def afficher_explication():
+    print("Bienvenue dans le jeu du tic tac toe !")
+    print("Le jeu se joue à 2 joueurs, chacun entre son tour.")
+    print("Pour jouer, entrez un numéro de case de 1 à 9.")
+    print()
+
+
+def afficher_grille(grille):
+    print(grille[0], "|", grille[1], "|", grille[2])
+    print("--+---+--")
+    print(grille[3], "|", grille[4], "|", grille[5])
+    print("--+---+--")
+    print(grille[6], "|", grille[7], "|", grille[8])
+    print()
+
+
+def main():
+    grille = [" "] * 9
+    joueur = 1
+
+    afficher_explication()
+
+    while True:
+        afficher_grille(grille)
+
+        selection = input("Joueur " + str(joueur) + " entrez un numéro de case de 1 à 9 : ")
+
+        print("Vous avez sélectionné", selection)
+
+        # on change de joueur pour le prochain tour
+        if joueur == 1:
+            joueur = 2
+        else:
+            joueur = 1
+
+
+if __name__ == "__main__":
+    main()
