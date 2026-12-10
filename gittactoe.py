@@ -38,7 +38,6 @@ def afficher_explication():
     print("Pour jouer, entrez un numéro de case de 1 à 9.")
     print()
 
-
 def afficher_grille(grille):
     print(grille[0], "|", grille[1], "|", grille[2])
     print("--+---+--")
@@ -47,26 +46,94 @@ def afficher_grille(grille):
     print(grille[6], "|", grille[7], "|", grille[8])
     print()
 
+def demande_position(grille, joueur):
+    while True:
+        saisie = input("Joueur " + str(joueur) + " entrez un numéro de case de 1 à 9 : ")
+
+        saisie = saisie.rstrip()
+        saisie = saisie.lstrip()
+
+        if not saisie.isdigit():
+            print("Erreur : vous devez entrer un chiffre.")
+            continue
+
+        position = int(saisie)
+
+        if position < 1 or position > 9:
+            print("Erreur : le chiffre doit être entre 1 et 9.")
+            continue
+
+        if grille[position - 1] != " ":
+            print("Erreur : cette case est déjà prise.")
+            continue
+
+        return position
+
+def verifie_victoire(grille, symbole):
+
+    # toutes les combinaisons de 3 cases alignées (index de 0 à 8)
+    combinaisons = [
+
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),  # lignes
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),  # colonnes
+        (0, 4, 8), (2, 4, 6)              # diagonales
+    ]
+
+    for a, b, c in combinaisons:
+
+        if grille[a] == symbole and grille[b] == symbole and grille[c] == symbole:
+            return True
+    return False
+ 
+def grille_pleine(grille):
+
+    for case in grille:
+
+        if case == " ":
+            return False
+    return True
 
 def main():
+
     grille = [" "] * 9
     joueur = 1
-
     afficher_explication()
-
+ 
     while True:
+
         afficher_grille(grille)
+ 
+        position = demande_position(grille, joueur)
+ 
+        if joueur == 1:
+            symbole = "X"
 
-        selection = input("Joueur " + str(joueur) + " entrez un numéro de case de 1 à 9 : ")
+        else:
+            symbole = "O"
+ 
+        grille[position - 1] = symbole
+ 
+        if verifie_victoire(grille, symbole):
 
-        print("Vous avez sélectionné", selection)
+            afficher_grille(grille)
 
+            print("Le joueur", joueur, "a gagné !")
+
+            break
+ 
+        if grille_pleine(grille):
+
+            print("Match nul")
+
+            break
+ 
         # on change de joueur pour le prochain tour
         if joueur == 1:
             joueur = 2
+
         else:
             joueur = 1
-
-
+ 
 if __name__ == "__main__":
+
     main()
