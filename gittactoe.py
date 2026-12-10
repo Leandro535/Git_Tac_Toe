@@ -70,7 +70,6 @@ def demande_position(grille, joueur):
 
         return position
 
-
 def main():
     grille = [" "] * 9
     joueur = 1
@@ -91,7 +90,6 @@ def main():
             joueur = 2
         else:
             joueur = 1
-
 
 if __name__ == "__main__":
     main()
