@@ -47,6 +47,29 @@ def afficher_grille(grille):
     print(grille[6], "|", grille[7], "|", grille[8])
     print()
 
+def demande_position(grille, joueur):
+    while True:
+        saisie = input("Joueur " + str(joueur) + " entrez un numéro de case de 1 à 9 : ")
+
+        saisie = saisie.rstrip()
+        saisie = saisie.lstrip()
+
+        if not saisie.isdigit():
+            print("Erreur : vous devez entrer un chiffre.")
+            continue
+
+        position = int(saisie)
+
+        if position < 1 or position > 9:
+            print("Erreur : le chiffre doit être entre 1 et 9.")
+            continue
+
+        if grille[position - 1] != " ":
+            print("Erreur : cette case est déjà prise.")
+            continue
+
+        return position
+
 
 def main():
     grille = [" "] * 9
@@ -57,9 +80,11 @@ def main():
     while True:
         afficher_grille(grille)
 
-        selection = input("Joueur " + str(joueur) + " entrez un numéro de case de 1 à 9 : ")
+        position = demande_position(grille, joueur)
 
-        print("Vous avez sélectionné", selection)
+        print("Vous avez sélectionné", position)
+
+        grille[position - 1] = str(joueur)
 
         # on change de joueur pour le prochain tour
         if joueur == 1:
