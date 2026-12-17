@@ -116,6 +116,11 @@ def main():
         if verifie_victoire(grille, symbole):
 
             afficher_grille(grille)
+<<<<<<< Updated upstream
+=======
+            print("Match nul!")
+            break
+>>>>>>> Stashed changes
 
             print("Le joueur", joueur, "a gagné !")
 
