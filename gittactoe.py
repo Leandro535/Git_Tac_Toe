@@ -69,21 +69,21 @@ def demande_position(grille, joueur):
 
         return position
 
+
 def verifie_victoire(grille, symbole):
 
-    # toutes les combinaisons de 3 cases alignées (index de 0 à 8)
     combinaisons = [
-
-        (0, 1, 2), (3, 4, 5), (6, 7, 8),  # lignes
-        (0, 3, 6), (1, 4, 7), (2, 5, 8),  # colonnes
-        (0, 4, 8), (2, 4, 6)              # diagonales
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),
+        (0, 4, 8), (2, 4, 6)
     ]
 
-    for a, b, c in combinaisons:
-
-        if grille[a] == symbole and grille[b] == symbole and grille[c] == symbole:
+    for combinaison in combinaisons:
+        if all(grille[index] == symbole for index in combinaison):
             return True
+
     return False
+
  
 def grille_pleine(grille):
 

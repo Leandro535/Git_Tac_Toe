@@ -1,0 +1,3 @@
+Une partie dure au maximum 8 coups.
+Non, le programme ne sait pas combien de coups ont été joués : il n'y a aucune variable qui les compte. Il pourrait le savoir simplement en incrémentant un compteur (ex. nb_coups) à chaque tour, au lieu de devoir parcourir la grille.
+Non : si on connaît le nombre de coups joués, on peut remplacer grille_pleine() par un simple test nb_coups == 8, ce qui est plus rapide et évite de reparcourir toute la grille.
